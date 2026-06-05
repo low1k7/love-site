@@ -1,0 +1,657 @@
+
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей самой любимой ✨</title>
+    
+    <!-- Подключаем красивые шрифты Google Fonts и иконки FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- НАСТРОЙКА ЦВЕТОВ И ТЕМЫ --- */
+        :root {
+            --pink-bg: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 50%, #f7aef8 100%);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.45);
+            --glass-shadow: 0 12px 40px 0 rgba(255, 182, 193, 0.25);
+            --text-main: #2d3748;
+            --pink-accent: #ff4d6d;
+            --pink-hover: #ff758f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--pink-bg);
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* --- ФОНОВЫЕ ПЛАВАЮЩИЕ СФЕРЫ --- */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(255, 179, 198, 0.6), rgba(255, 250, 227, 0.6));
+            z-index: 0;
+            filter: blur(8px);
+            pointer-events: none;
+        }
+
+        .bubble-1 {
+            width: 350px;
+            height: 350px;
+            top: -50px;
+            left: -50px;
+            animation: float 12s ease-in-out infinite alternate;
+        }
+
+        .bubble-2 {
+            width: 250px;
+            height: 250px;
+            bottom: -50px;
+            right: -50px;
+            animation: float 9s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg) scale(1); }
+            100% { transform: translateY(40px) rotate(15deg) scale(1.1); }
+        }
+
+        /* --- ЭФФЕКТ ЖИДКОГО СТЕКЛА (LIQUID GLASS) --- */
+        .glass-card {
+            position: relative;
+            z-index: 2;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: var(--glass-shadow), 
+                        inset 0 4px 20px rgba(255, 255, 255, 0.4);
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            transform: scale(0.9) translateY(20px);
+            display: none;
+        }
+
+        .glass-card.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        h1, h2 {
+            font-family: 'Comfortaa', cursive;
+            color: var(--pink-accent);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* --- КНОПКИ --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.15),
+                        inset 0 4px 10px rgba(255, 255, 255, 0.5);
+            color: var(--text-main);
+        }
+
+        .btn-pink {
+            color: white;
+            background: linear-gradient(135deg, var(--pink-hover), var(--pink-accent));
+            border: none;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.3);
+        }
+
+        .btn-pink:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 77, 109, 0.5);
+        }
+
+        .btn-pink:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        /* --- ЭКРАН 1: УЛУЧШЕННОЕ РАСПОЛОЖЕНИЕ КНОПОК --- */
+        #screen1 .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px; /* Красивое расстояние между кнопками на старте */
+            min-height: 100px;
+            position: relative;
+            margin-top: 30px;
+        }
+
+        /* Кнопка НЕТ — изначально стоит в потоке flexbox, поэтому все центрировано! */
+        .btn-no {
+            color: var(--pink-accent);
+            white-space: nowrap;
+            transition: left 0.25s cubic-bezier(0.1, 0.8, 0.3, 1), top 0.25s cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+
+        /* --- ЭКРАН 2: СЕТКА ВЫБОРА СВИДАНИЯ (3х3) --- */
+        #screen2 {
+            max-width: 650px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 480px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Карточка свидания */
+        .date-tile {
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 20px 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .date-tile i {
+            font-size: 2rem;
+            color: var(--pink-accent);
+            margin-bottom: 12px;
+            transition: transform 0.3s;
+        }
+
+        .date-tile span {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .date-tile:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.45);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.15);
+        }
+
+        .date-tile:hover i {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .date-tile.selected {
+            background: linear-gradient(135deg, rgba(255, 117, 143, 0.25), rgba(255, 77, 109, 0.25));
+            border-color: var(--pink-accent);
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+            transform: scale(0.98);
+        }
+
+        .date-tile.selected i {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        /* --- ЭКРАН 3: КАЛЕНДАРЬ --- */
+        #screen3 {
+            max-width: 480px;
+        }
+
+        .month-selector {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .month-tab {
+            flex: 1;
+            padding: 10px;
+            font-weight: 600;
+            color: var(--text-main);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .month-tab.active {
+            background: white;
+            color: var(--pink-accent);
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.15);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .day-header {
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: rgba(0, 0, 0, 0.4);
+            padding: 5px 0;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .calendar-day:hover:not(.empty) {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+
+        .calendar-day.selected {
+            background: var(--pink-accent) !important;
+            color: white !important;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transform: scale(1.05);
+        }
+
+        .calendar-day.empty {
+            cursor: default;
+            pointer-events: none;
+        }
+
+        /* --- ЭКРАН 4: ЭКРАН УСПЕХА --- */
+        .success-icon {
+            font-size: 5rem;
+            color: var(--pink-accent);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .details-box {
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .details-item {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        .details-item strong {
+            color: var(--pink-accent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Фоновый декор -->
+    <div class="bubble bubble-1"></div>
+    <div class="bubble bubble-2"></div>
+
+    <!-- ЭКРАН 1: Вопрос -->
+    <div class="glass-card active" id="screen1">
+        <h1>Ты меня любишь? 💕</h1>
+        <div class="btn-container">
+            <div>
+                <button class="btn btn-pink" onclick="goToScreen(2)">Да!</button>
+            </div>
+            <button class="btn btn-no" id="noBtn">Нет</button>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 2: Выбор Свидания -->
+    <div class="glass-card" id="screen2">
+        <h2>Выбери наше свидание ✨</h2>
+        
+        <div class="grid-container">
+            <div class="date-tile" onclick="selectTile(this, 'СПА для двоих')">
+                <i class="fa-solid fa-spa"></i>
+                <span>СПА-Релакс</span>
+            </div>
+            <div class="date-tile" onclick="selectTile(this, 'Уютное кафе')">
+                <i class="fa-solid fa-mug-hot"></i>
+                <span>Милое кафе</span>
+            </div>
+            <div class="date-tile" onclick="selectTile(this, 'Романтический ужин')">
+                <i class="fa-solid fa-wine-glass"></i>
+                <span>Романтический Вечер</span>
+            </div>
+            <div class="date-tile" onclick="selectTile(this, 'Ночной киносеанс')">
+                <i class="fa-solid fa-film"></i>
+                <span>Кино</span>
+            </div>
+            <div class="date-tile" onclick="selectTile(this, 'Пикник в парке')">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <span>Шопинг</span>
+            </div>
+            <div class="date-tile" onclick="selectTile(this, 'Парк аттракционов')">
+                <i class="fa-solid fa-ticket"></i>
+                <span>Аттракционы</span>
+            </div>
+            <div class="date-tile" onclick="selectTile(this, 'Домик с баней')">
+                <i class="fa-solid fa-house-chimney"></i>
+                <span>Домик с баней</span>
+            </div>
+            <div class="date-tile" onclick="selectTile(this, 'Прогулка под звездами')">
+                <i class="fa-solid fa-moon"></i>
+                <span>Прогулка</span>
+            </div>
+            <div class="date-tile" onclick="selectTile(this, 'Ночевка')">
+                <i class="fa-solid fa-bed"></i>
+                <span>Ночевка</span>
+            </div>
+        </div>
+
+        <button class="btn btn-pink" id="nextToCalendar" style="display: none;" onclick="goToScreen(3)">Далее к дате ➔</button>
+    </div>
+
+    <!-- ЭКРАН 3: Выбор даты -->
+    <div class="glass-card" id="screen3">
+        <h2>Выбери дату</h2>
+        
+        <div class="month-selector">
+            <div class="month-tab active" id="tabJune" onclick="switchMonth('June')">Июнь 2026</div>
+            <div class="month-tab" id="tabJuly" onclick="switchMonth('July')">Июль 2026</div>
+        </div>
+
+        <div class="calendar-grid" id="calendar">
+            <!-- Заполняется автоматически через JavaScript -->
+        </div>
+
+        <button class="btn btn-pink" id="confirmDateBtn" style="display: none;" onclick="submitChoice()">Подтвердить выбор! 😍</button>
+    </div>
+
+    <!-- ЭКРАН 4: Успех -->
+    <div class="glass-card" id="screen4">
+        <div class="success-icon">
+            <i class="fa-solid fa-heart"></i>
+        </div>
+        <h2>Отличный выбор!</h2>
+        <p>Наше идеальное свидание запланировано.</p>
+        
+        <div class="details-box">
+            <div class="details-item">✨ Активность: <strong id="resActivity">-</strong></div>
+            <div class="details-item">❤️‍🔥 Дата свидания: <strong id="resDate">-</strong></div>
+        </div>
+
+        <button class="btn btn-pink" id="actionBtn" onclick="sendToTelegramFallback()">Отправить в Telegram</button>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. НАСТРОЙКИ И ИНИЦИАЛИЗАЦИЯ ПЕРЕМЕННЫХ
+           ========================================================================= */
+        const TG_BOT_TOKEN = '8601644320:AAESpGxww-1mUjokdrgaFLnq4pv4_5T3mFY'; 
+        const TG_CHAT_ID = '1002192858';       
+        
+        let chosenActivity = '';
+        let chosenDate = '';
+        let currentMonth = 'June'; 
+
+        /* =========================================================================
+           2. ЛОГИКА ЭКРАНА 1 (УБЕГАЮЩАЯ КНОПКА "НЕТ")
+           ========================================================================= */
+        const noBtn = document.getElementById('noBtn');
+
+        function moveButton(e) {
+            const rect = noBtn.getBoundingClientRect();
+            
+            // Фиксируем кнопку при первом наведении (вырываем из верстки)
+            if (noBtn.style.position !== 'fixed') {
+                noBtn.style.left = rect.left + 'px';
+                noBtn.style.top = rect.top + 'px';
+                noBtn.style.position = 'fixed';
+                noBtn.style.margin = '0';
+            }
+
+            let clientX = e.clientX;
+            let clientY = e.clientY;
+
+            if (e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            }
+
+            if (clientX === undefined || clientY === undefined) return;
+
+            const btnCenterX = rect.left + rect.width / 2;
+            const btnCenterY = rect.top + rect.height / 2;
+
+            let dx = btnCenterX - clientX;
+            let dy = btnCenterY - clientY;
+
+            const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            const step = 90; 
+
+            let newLeft = rect.left + (dx / dist) * step;
+            let newTop = rect.top + (dy / dist) * step;
+
+            const padding = 25;
+            const maxLeft = window.innerWidth - rect.width - padding;
+            const maxTop = window.innerHeight - rect.height - padding;
+
+            if (newLeft < padding) newLeft = padding + step;
+            if (newLeft > maxLeft) newLeft = maxLeft - step;
+            if (newTop < padding) newTop = padding + step;
+            if (newTop > maxTop) newTop = maxTop - step;
+
+            noBtn.style.left = newLeft + 'px';
+            noBtn.style.top = newTop + 'px';
+        }
+
+        noBtn.addEventListener('mouseenter', moveButton);
+        noBtn.addEventListener('mousemove', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton(e);
+        });
+
+        /* =========================================================================
+           3. НАВИГАЦИЯ И ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
+           ========================================================================= */
+        function goToScreen(screenNumber) {
+            document.querySelectorAll('.glass-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            if (screenNumber === 3) {
+                renderCalendar();
+            }
+
+            setTimeout(() => {
+                const targetCard = document.getElementById('screen' + screenNumber);
+                if (targetCard) targetCard.classList.add('active');
+            }, 300);
+        }
+
+        /* =========================================================================
+           4. ЛОГИКА ЭКРАНА 2 (ВЫБОР КАРТОЧЕК СВИДАНИЙ)
+           ========================================================================= */
+        function selectTile(tileElement, activityName) {
+            document.querySelectorAll('.date-tile').forEach(tile => {
+                tile.classList.remove('selected');
+            });
+
+            tileElement.classList.add('selected');
+            chosenActivity = activityName;
+
+            document.getElementById('nextToCalendar').style.display = 'inline-flex';
+        }
+
+        /* =========================================================================
+           5. ЛОГИКА ЭКРАНА 3 (КАЛЕНДАРЬ ИЮНЬ И ИЮЛЬ 2026)
+           ========================================================================= */
+        function switchMonth(month) {
+            currentMonth = month;
+            document.getElementById('tabJune').classList.toggle('active', month === 'June');
+            document.getElementById('tabJuly').classList.toggle('active', month === 'July');
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const calendar = document.getElementById('calendar');
+            calendar.innerHTML = '';
+
+            const daysOfWeek = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+            daysOfWeek.forEach(day => {
+                const header = document.createElement('div');
+                header.className = 'calendar-day empty day-header';
+                header.innerText = day;
+                calendar.appendChild(header);
+            });
+
+            let startDayOfWeek = 0; 
+            let daysInMonth = 30;
+            let monthNameRus = '';
+
+            if (currentMonth === 'June') {
+                startDayOfWeek = 0; // Июнь 2026 начинается в Понедельник
+                daysInMonth = 30;
+                monthNameRus = 'Июня';
+            } else {
+                startDayOfWeek = 2; // Июль 2026 начинается в Среду
+                daysInMonth = 31;
+                monthNameRus = 'Июля';
+            }
+
+            for (let i = 0; i < startDayOfWeek; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'calendar-day empty';
+                calendar.appendChild(emptyCell);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayCell = document.createElement('div');
+                dayCell.className = 'calendar-day';
+                dayCell.innerText = day;
+                
+                const dateString = `${day} ${monthNameRus} 2026`;
+
+                if (chosenDate === dateString) {
+                    dayCell.classList.add('selected');
+                }
+
+                dayCell.onclick = () => {
+                    document.querySelectorAll('.calendar-day').forEach(cell => {
+                        cell.classList.remove('selected');
+                    });
+                    dayCell.classList.add('selected');
+                    chosenDate = dateString;
+                    document.getElementById('confirmDateBtn').style.display = 'inline-flex';
+                };
+
+                calendar.appendChild(dayCell);
+            }
+        }
+
+        /* =========================================================================
+           6. ОТПРАВКА ДАННЫХ И ИНТЕГРАЦИЯ С TELEGRAM
+           ========================================================================= */
+        function submitChoice() {
+            document.getElementById('resActivity').innerText = chosenActivity;
+            document.getElementById('resDate').innerText = chosenDate;
+
+            if (TG_BOT_TOKEN !== 'ТВОЙ_ТОКЕН_БОТА' && TG_CHAT_ID !== 'ТВОЙ_CHAT_ID') {
+                sendTelegramNotification();
+            } else {
+                document.getElementById('actionBtn').innerText = 'Поделиться в Telegram 💌';
+            }
+
+            goToScreen(4);
+        }
+
+        function sendTelegramNotification() {
+            const message = `🎉 <b>Твоя половинка сделала выбор!</b>\n\n🥰 Свидание: <u>${chosenActivity}</u>\n📅 Дата: <u>${chosenDate}</u>\n\nГотовься радовать! 💖`;
+            const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    chat_id: TG_CHAT_ID,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            })
+            .then(response => {
+                if(response.ok) {
+                    document.getElementById('actionBtn').style.display = 'none'; 
+                    alert('Уведомление отправлено твоему любимому! 💕');
+                } else {
+                    console.error('Ошибка отправки уведомления боту');
+                }
+            })
+            .catch(err => console.error('Ошибка сети при отправке боту:', err));
+        }
+
+        function sendToTelegramFallback() {
+            const message = `Любимый, я выбрала наше свидание! 🥰\n🎈 Вариант: ${chosenActivity}\n📅 Дата: ${chosenDate}\nОчень жду! 💖`;
+            const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(message)}`;
+            window.open(tgUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
